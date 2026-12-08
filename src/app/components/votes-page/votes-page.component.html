@@ -41,7 +41,15 @@
       </div>
       <p class="feed-intro">Vota por las ideas que te representan o comparte una propia.</p>
 
-      <div class="proposal-list" *ngIf="proposals$ | async as proposals">
+      <div class="api-status api-error" *ngIf="loadError()" role="alert">
+        <span>{{ loadError() }}</span>
+        <button type="button" (click)="loadProposals()">Reintentar</button>
+      </div>
+      <p class="api-status" *ngIf="loading()">Conectando con el servidor de propuestas…</p>
+      <div class="api-status api-error" *ngIf="deleteError()" role="alert">{{ deleteError() }}</div>
+
+      <ng-container *ngIf="proposals$ | async as proposals">
+      <div class="proposal-list" *ngIf="!loading() && !loadError()">
         <article class="proposal-card" *ngFor="let proposal of proposals; let index = index">
           <div class="proposal-index">{{ (index + 1).toString().padStart(2, '0') }}</div>
           <div class="proposal-content">
@@ -91,6 +99,7 @@
           <p>Publica la primera propuesta de esta conversación.</p>
         </div>
       </div>
+      </ng-container>
     </section>
 
     <aside class="sidebar">
@@ -103,6 +112,8 @@
           </div>
         </div>
         <p class="form-intro">Las mejores soluciones empiezan con una conversación.</p>
+        <p class="form-feedback form-error" *ngIf="createError()" role="alert">{{ createError() }}</p>
+        <p class="form-feedback form-success" *ngIf="createNotice()" role="status">{{ createNotice() }}</p>
         <app-proposal-form (proposalCreated)="addProposal($event)"></app-proposal-form>
       </section>
 

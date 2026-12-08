@@ -70,6 +70,31 @@ textarea {
   font-weight: 400;
 }
 
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-left: auto;
+  margin-right: 28px;
+}
+
+.main-nav a,
+.logout-button {
+  border: 0;
+  background: transparent;
+  color: #77877c;
+  cursor: pointer;
+  font: inherit;
+  font-size: 11px;
+  text-decoration: none;
+}
+
+.main-nav a:hover,
+.main-nav a.active,
+.logout-button:hover {
+  color: #287c56;
+}
+
 .topbar-note {
   display: flex;
   align-items: center;
@@ -110,6 +135,16 @@ main {
 
   .topbar-note {
     font-size: 9px;
+  }
+
+  .main-nav {
+    gap: 10px;
+    margin-right: 10px;
+  }
+
+  .main-nav a,
+  .logout-button {
+    font-size: 10px;
   }
 
   .site-footer {

@@ -1,0 +1,58 @@
+:host {
+  display: block;
+}
+
+.workspace-shell {
+  display: grid;
+  min-height: calc(100vh - 122px);
+  place-items: center;
+  padding: 28px 16px;
+}
+
+.workspace-card {
+  width: min(100%, 550px);
+  border: 1px solid #e8ede7;
+  border-radius: 18px;
+  background: #fff;
+  padding: 38px;
+  text-align: center;
+}
+
+.workspace-icon {
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  border-radius: 17px;
+  background: #e8f2e9;
+  color: #46855d;
+  font-size: 28px;
+  margin: 22px auto 14px;
+}
+
+.workspace-card h1 {
+  margin: 0 0 10px;
+  color: #21372e;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 32px;
+  font-weight: 400;
+}
+
+.workspace-card p {
+  color: #7c8981;
+  font-size: 12px;
+  line-height: 1.7;
+  margin: 0 auto 22px;
+  max-width: 380px;
+}
+
+.workspace-card code {
+  color: #347b57;
+}
+
+.workspace-card a {
+  color: #287c56;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+}

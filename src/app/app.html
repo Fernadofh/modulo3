@@ -3,6 +3,17 @@
     <span class="brand-mark" aria-hidden="true">v.</span>
     <span>voz<span class="brand-light">pública</span></span>
   </a>
+  <nav class="main-nav" aria-label="Navegación principal">
+    <a routerLink="/votaciones" routerLinkActive="active">Propuestas</a>
+    <a routerLink="/mi-espacio" routerLinkActive="active">Mi espacio</a>
+    <a *ngIf="!(authService.currentUser$ | async)" routerLink="/ingresar">Ingresar</a>
+    <button
+      *ngIf="authService.currentUser$ | async"
+      type="button"
+      class="logout-button"
+      (click)="logout()"
+    >Salir</button>
+  </nav>
   <div class="topbar-note">
     <span class="live-dot" aria-hidden="true"></span>
     <span>Una comunidad, muchas ideas</span>

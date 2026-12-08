@@ -3,7 +3,7 @@ import { BehaviorSubject } from 'rxjs';
 import { Proposal } from '../models/proposal';
 import { initialProposals, proposalReducer, ProposalAction } from './proposal.reducer';
 
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class ProposalStore {
   private readonly proposalsSubject = new BehaviorSubject<Proposal[]>(initialProposals);
   readonly proposals$ = this.proposalsSubject.asObservable();

@@ -1,0 +1,16 @@
+<section class="login-shell">
+  <div class="login-card">
+    <span class="section-kicker">BIENVENIDO A VOZ PÚBLICA</span>
+    <h1>Tu comunidad<br><em>te espera.</em></h1>
+    <p>Ingresa con tu nombre para acceder a tu espacio personal. Es una sesión de demostración local.</p>
+    <form [formGroup]="loginForm" (ngSubmit)="submit()">
+      <label for="username">¿Cómo te llamas?</label>
+      <input id="username" type="text" formControlName="username" maxlength="40" placeholder="Tu nombre">
+      <small *ngIf="loginForm.controls['username'].touched && loginForm.controls['username'].hasError('required')">
+        Escribe tu nombre para continuar.
+      </small>
+      <button type="submit">Continuar <span aria-hidden="true">→</span></button>
+    </form>
+    <a routerLink="/votaciones">Volver a las propuestas</a>
+  </div>
+</section>
