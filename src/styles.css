@@ -1,1 +1,122 @@
-/* You can add global styles to this file, and also import other style files */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap');
+@import url('./app/components/votes-page/votes-page.component.css');
+
+:root {
+  color-scheme: light;
+  font-family: 'DM Sans', 'Segoe UI', sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: #f8f9f6;
+  color: #263a30;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background: #f8f9f6;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: min(1120px, calc(100% - 48px));
+  height: 66px;
+  margin: 0 auto;
+  border-bottom: 1px solid #e9ede7;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: #244333;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  text-decoration: none;
+}
+
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+  background: #287c56;
+  color: #fff;
+  font-family: Georgia, serif;
+  font-size: 17px;
+  font-weight: 400;
+  letter-spacing: -1px;
+}
+
+.brand-light {
+  color: #7a8a7e;
+  font-weight: 400;
+}
+
+.topbar-note {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #839087;
+  font-size: 11px;
+}
+
+.topbar-note .live-dot {
+  box-shadow: 0 0 0 3px #e6f2e9;
+}
+
+main {
+  min-height: calc(100vh - 122px);
+}
+
+.site-footer {
+  display: flex;
+  justify-content: space-between;
+  width: min(1120px, calc(100% - 48px));
+  margin: 0 auto;
+  border-top: 1px solid #e9ede7;
+  color: #96a098;
+  font-size: 10px;
+  padding: 19px 0;
+}
+
+.site-footer span:first-child {
+  color: #63806d;
+  font-weight: 700;
+}
+
+@media (max-width: 680px) {
+  .topbar,
+  .site-footer {
+    width: calc(100% - 28px);
+  }
+
+  .topbar-note {
+    font-size: 9px;
+  }
+
+  .site-footer {
+    gap: 16px;
+  }
+
+  .site-footer span:last-child {
+    text-align: right;
+  }
+}

@@ -1,0 +1,66 @@
+<form class="proposal-form" [formGroup]="proposalForm" (ngSubmit)="submitProposal()">
+  <div class="field">
+    <label for="proposal-title">Tu propuesta</label>
+    <input
+      id="proposal-title"
+      type="text"
+      formControlName="title"
+      placeholder="Ej. Mejorar la iluminación del parque"
+      maxlength="80"
+      aria-describedby="title-error"
+    >
+    <small
+      id="title-error"
+      class="field-error"
+      *ngIf="hasError('title', 'required')"
+    >Escribe un título para tu propuesta.</small>
+    <small
+      class="field-error"
+      *ngIf="hasError('title', 'minimumLength')"
+    >El título debe tener al menos 12 caracteres.</small>
+  </div>
+
+  <div class="field">
+    <label for="proposal-category">Tema</label>
+    <input
+      id="proposal-category"
+      type="text"
+      formControlName="category"
+      placeholder="Ej. Comunidad"
+      maxlength="30"
+      aria-describedby="category-error"
+    >
+    <small
+      id="category-error"
+      class="field-error"
+      *ngIf="hasError('category', 'required')"
+    >Elige un tema para organizar la propuesta.</small>
+  </div>
+
+  <div class="field">
+    <label for="proposal-description">Cuéntanos un poco más</label>
+    <textarea
+      id="proposal-description"
+      formControlName="description"
+      placeholder="¿Qué cambiaría y a quién beneficiaría?"
+      rows="3"
+      maxlength="180"
+      aria-describedby="description-error"
+    ></textarea>
+    <div class="field-meta">
+      <small
+        class="field-error"
+        id="description-error"
+        *ngIf="hasError('description', 'required')"
+      >Agrega una breve descripción.</small>
+      <small class="character-count">
+        {{ proposalForm.get('description')?.value?.length || 0 }}/180
+      </small>
+    </div>
+  </div>
+
+  <button class="submit-button" type="submit">
+    <span aria-hidden="true">+</span>
+    Publicar propuesta
+  </button>
+</form>

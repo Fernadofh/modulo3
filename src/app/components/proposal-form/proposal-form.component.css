@@ -1,0 +1,96 @@
+:host {
+  display: block;
+}
+
+.proposal-form {
+  display: grid;
+  gap: 18px;
+}
+
+.field {
+  display: grid;
+  gap: 8px;
+}
+
+label {
+  color: #23332d;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+input,
+textarea {
+  width: 100%;
+  border: 1px solid #e1e7e1;
+  border-radius: 10px;
+  background: #fbfcfa;
+  color: #24352e;
+  font: inherit;
+  font-size: 13px;
+  outline: none;
+  padding: 12px 13px;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+input:focus,
+textarea:focus {
+  border-color: #248b63;
+  box-shadow: 0 0 0 3px rgb(36 139 99 / 10%);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #9aa79f;
+}
+
+textarea {
+  min-height: 88px;
+  resize: vertical;
+}
+
+.field-error {
+  color: #b94a48;
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.field-meta {
+  display: flex;
+  justify-content: space-between;
+  min-height: 14px;
+}
+
+.character-count {
+  color: #99a59e;
+  font-size: 10px;
+  margin-left: auto;
+}
+
+.submit-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  border: 0;
+  border-radius: 10px;
+  background: #176f50;
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 13px 16px;
+  transition: background 160ms ease, transform 160ms ease;
+}
+
+.submit-button:hover {
+  background: #125c42;
+  transform: translateY(-1px);
+}
+
+.submit-button span {
+  font-size: 19px;
+  font-weight: 400;
+  line-height: 12px;
+}
